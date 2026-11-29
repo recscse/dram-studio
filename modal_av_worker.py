@@ -23,6 +23,7 @@ tts_image = (
     .apt_install("git", "ffmpeg")
     .pip_install("torch==2.5.1", "soundfile", "sentencepiece", "protobuf")
     .pip_install("git+https://github.com/huggingface/parler-tts.git")
+    .pip_install("protobuf>=5.28")  # parler-tts pulls an old protobuf; tokenizers need runtime_version
 )
 
 LATENTSYNC = "/opt/LatentSync"

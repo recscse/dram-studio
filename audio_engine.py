@@ -137,7 +137,7 @@ def build_voices(shots, workdir):
             _tts(s["dialogue"], _voice_cfg(s["speaker"], emo, s.get("voice"), s.get("voice_pitch")), raw_mp3)
         # Subtle timbre/formant shift on VILLAIN so he sounds clearly distinct from HERO
         af_timbre = "asetrate=44100*0.92,atempo=1.087," if s["speaker"] == "VILLAIN" else ""
-        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:"                "start_threshold=-45dB,areverse," if parler else ""
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:"                "start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=11," if parler else ""
         ffmpeg(["-i", raw_mp3, "-af", f"{trim}{af_timbre}aresample={SR}", "-ar", SR, "-ac", 2, "-b:a", "192k", mp3])
         ffmpeg(["-i", mp3, "-af", f"apad=pad_dur={PAUSE}", "-ar", SR, "-ac", 2, wav])
         s["voice_mp3"], s["voice_wav"] = str(mp3), str(wav)
