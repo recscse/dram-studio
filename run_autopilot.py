@@ -121,8 +121,9 @@ def render(state, fresh, clips_zip=None):
         log(f"[3/3] Upscaling Colab T4 GPU clips from {zpath} -> 1080x1920 + 35mm grain + Groq captions")
         vid = video_engine.assemble_from_colab_zip(zpath, shots, work, audio_engine.OUTRO, ep=ep)
     elif cfg.get("gpu_backend") == "modal":
-        log("[3/3] Rendering real moving scenes on Modal T4 GPU (RealVisXL + LTX-Video + Wav2Lip) -> 1080x1920")
-        vid = video_engine.assemble_from_modal(shots, work, audio_engine.OUTRO, ep=ep)
+        log("[3/3] Modal GPU: identity-locked keyframes + Wan 2.2 key-shot motion -> 1080x1920")
+        vid = video_engine.assemble_from_modal(shots, work, audio_engine.OUTRO, ep=ep,
+                                               registry_path=sp.get("registry_path"))
     else:
         log("[3/3] Local visual render (Pollinations.ai 768x1344 + seedance/FFmpeg motion)")
         video_engine.make_frames(shots, work, base_seed=ep * 100 + 200, model=sp.get("image_model", "flux-realism"))

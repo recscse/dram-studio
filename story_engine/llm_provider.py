@@ -1,4 +1,4 @@
-"""Free-tier LLM chain (Gemini -> Groq) with schema validation and self-repair retries."""
+"""Free-tier LLM chain (Groq models in order; Gemini optional) with schema validation and self-repair retries."""
 import json
 import os
 import urllib.request
@@ -71,18 +71,17 @@ def generate(
     temperature: float = 0.8,
 ) -> T:
     """Try each configured provider; on invalid output, re-prompt with the errors (self-repair)."""
-    providers = llm_cfg.get("providers", ["gemini", "groq"])
+    chain = llm_cfg.get("chain") or [["groq", "openai/gpt-oss-120b"]]
     repair_tries = int(llm_cfg.get("repair_attempts", 2))
     full_prompt = (
         f"{prompt}\n\nReturn ONLY one JSON object matching this JSON Schema:\n"
         f"{json.dumps(schema.model_json_schema(), ensure_ascii=False)}"
     )
     errors = []
-    for name in providers:
+    for name, model in chain:
         backend = _BACKENDS.get(name)
         if backend is None:
             raise LLMError(f"unknown LLM provider '{name}'")
-        model = llm_cfg.get(f"{name}_model")
         p = full_prompt
         for attempt in range(repair_tries + 1):
             try:
@@ -94,8 +93,8 @@ def generate(
                     return obj
                 msg = "; ".join(problems[:15])
             except LLMError as e:
-                errors.append(f"{name}: {e}")
-                log(f"  ! {name} unavailable: {e}")
+                errors.append(f"{name}/{model}: {e}")
+                log(f"  ! {name}/{model} unavailable: {e}")
                 break
             except (ValidationError, json.JSONDecodeError) as e:
                 msg = str(e)[:1500]

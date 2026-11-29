@@ -287,55 +287,99 @@ def assemble_from_colab_zip(zip_path, shots, workdir, outro_len, ep=1):
     return _concat_xfade(clips, shots, workdir)
 
 
-def assemble_from_modal(shots, workdir, outro_len, ep=1):
-    """Render all shots in parallel via Modal T4 GPU (RealVisXL + LTX-Video + Wav2Lip) and upscale to 1080x1920."""
-    import modal
-
-    w, h, _, _ = get_dimensions()
-    renderer = modal.Cls.from_name("pocket-drama-gpu", "SceneRenderer")()
-
-    def _render_one(s):
+def _pick_animated(shots, n):
+    """Spend GPU video seconds where motion matters: hook, twists, action, then alternating dialogue."""
+    def score(s):
         sid = s["shot_id"]
-        raw_mp4 = workdir / f"modal_raw_{sid:02d}.mp4"
-        if raw_mp4.exists() and raw_mp4.stat().st_size > 10_000:
-            return sid, raw_mp4
-        audio_bytes = Path(s["voice_mp3"]).read_bytes() if s.get("voice_mp3") and Path(s["voice_mp3"]).exists() else None
-        is_closeup = str(s.get("shot_type", "")).lower() == "closeup_dialogue"
-        mp = s.get("motion_prompt") or "cinematic live action camera movement, natural blinking and breathing"
-        data = renderer.render_scene_video.remote(
-            visual_prompt=s["visual_prompt"],
-            motion_prompt=mp,
-            audio_bytes=audio_bytes,
-            is_closeup=is_closeup,
-            width=576,
-            height=1024,
-            duration=float(s.get("duration", 5.0)),
-            seed=ep * 100 + sid,
-        )
-        raw_mp4.write_bytes(data)
-        log(f"Modal GPU: rendered shot {sid:02d} ({len(data) // 1024} KB)")
-        return sid, raw_mp4
+        return (3 if sid == 1 else 0) + (3 if sid == len(shots) else 0) + (2 if s.get("mood") == "twist" else 0) \
+            + (2 if s.get("shot_type") == "wide_action" else 0) + (1 if sid % 2 else 0)
+    return {s["shot_id"] for s in sorted(shots, key=score, reverse=True)[:max(0, n)]}
 
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
-        results = dict(ex.map(_render_one, shots))
 
+def ensure_portraits(renderer, registry_path, shots, workdir):
+    """Generate each character's reference portrait ONCE and store it in the series registry."""
+    from character_engine import CharacterRegistry
+
+    reg = CharacterRegistry(Path(registry_path))
+    needed = sorted({c for s in shots for c in s.get("characters", [s["speaker"]])})
+    missing = [reg.get(c) for c in needed if reg.get(c) and not (
+        reg.get(c).reference_images and Path(reg.get(c).reference_images[0]).exists())]
+    if missing:
+        log(f"Modal GPU: generating reference portraits for {[p.character_id for p in missing]}")
+        jpgs = renderer.make_portraits.remote(
+            [{"prompt": p.to_prompt_fragment(), "seed": p.seed} for p in missing])
+        ref_dir = Path(registry_path).parent / "refs"
+        ref_dir.mkdir(parents=True, exist_ok=True)
+        for p, data in zip(missing, jpgs):
+            path = ref_dir / f"{p.character_id}.jpg"
+            path.write_bytes(data)
+            p.reference_images = [str(path)]
+            reg.register(p)
+    for s in shots:
+        prof = reg.get(s["speaker"])
+        s["reference_images"] = list(prof.reference_images) if prof else []
+    return reg
+
+
+def assemble_from_modal(shots, workdir, outro_len, ep=1, registry_path=None):
+    """Identity-locked keyframes for every shot; Wan 2.2 motion for key shots; FFmpeg motion for the rest."""
+    import modal
+    from common import load_config
+
+    cfg = load_config()
+    mcfg = cfg.get("modal", {})
+    w, h, _, _ = get_dimensions()
+    kw, kh = mcfg.get("keyframe_size", [768, 1344])
+    vw, vh = mcfg.get("video_size", [480, 832])
+    if str(cfg.get("aspect_ratio", "9:16")).strip() == "16:9":
+        kw, kh, vw, vh = kh, kw, vh, vw
+    renderer = modal.Cls.from_name(mcfg.get("app", "drama-studio-gpu"), "StudioRenderer")()
+
+    if registry_path:
+        ensure_portraits(renderer, registry_path, shots, workdir)
+
+    # 1) keyframes (one batch call)
+    todo = [s for s in shots if not (workdir / f"key_{s['shot_id']:02d}.jpg").exists()]
+    if todo:
+        log(f"Modal GPU: {len(todo)} identity-locked keyframes")
+        items = []
+        for s in todo:
+            ref = s.get("reference_images") or []
+            items.append({"prompt": s["visual_prompt"],
+                          "seed": int(s.get("character_seed", 0)) + ep * 100 + s["shot_id"],
+                          "ref_jpg": Path(ref[0]).read_bytes() if ref and Path(ref[0]).exists() else None})
+        for s, data in zip(todo, renderer.make_keyframes.remote(items, kw, kh, mcfg.get("ip_adapter_scale", 0.6))):
+            (workdir / f"key_{s['shot_id']:02d}.jpg").write_bytes(data)
+    for s in shots:
+        s["frame"] = str(workdir / f"key_{s['shot_id']:02d}.jpg")
+
+    # 2) real motion for key shots only (one batch call)
+    animated = _pick_animated(shots, int(mcfg.get("animated_shots_per_episode", 6)))
+    todo = [s for s in shots if s["shot_id"] in animated and not (workdir / f"modal_raw_{s['shot_id']:02d}.mp4").exists()]
+    if todo:
+        log(f"Modal GPU: animating shots {[s['shot_id'] for s in todo]} with Wan 2.2")
+        items = [{"image_jpg": Path(s["frame"]).read_bytes(),
+                  "prompt": f"{s['motion_prompt']}. {s['visual_prompt'][:300]}",
+                  "seed": int(s.get("character_seed", 0)) + ep * 100 + s["shot_id"],
+                  "seconds": min(5.0, float(s.get("duration", 5.0)) + XF)} for s in todo]
+        for s, data in zip(todo, renderer.animate.remote(items, vw, vh)):
+            (workdir / f"modal_raw_{s['shot_id']:02d}.mp4").write_bytes(data)
+
+    # 3) upscale / FFmpeg motion, then cut together
     clips = []
     for s in shots:
         sid = s["shot_id"]
         out_c = workdir / f"clip_{sid:02d}.mp4"
         length = s["duration"] + XF
-        _upscale_clip(results[sid], out_c, length, w, h)
+        raw = workdir / f"modal_raw_{sid:02d}.mp4"
+        if sid in animated and raw.exists():
+            _upscale_clip(raw, out_c, length, w, h)
+        else:
+            _motion_clip_from_image(s["frame"], out_c, length, s, w, h)
         clips.append(out_c)
-
-    outro_c = workdir / "clip_outro.mp4"
-    ffmpeg([
-        "-sseof", "-0.6", "-i", results[shots[-1]["shot_id"]],
-        "-t", f"{outro_len:.3f}",
-        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},fps={FPS},"
-               f"eq=brightness=-0.25:contrast=1.1:saturation=0.6,boxblur=6,{GRADE},format=yuv420p",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", 18, outro_c,
-    ])
-    clips.append(outro_c)
+    log(f"Video: {len(animated)} GPU-animated shots, {len(shots) - len(animated)} FFmpeg-motion shots")
+    make_outro(shots, workdir, outro_len)
+    clips.append(workdir / "clip_outro.mp4")
     return _concat_xfade(clips, shots, workdir)
 
 

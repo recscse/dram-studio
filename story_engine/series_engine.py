@@ -252,6 +252,7 @@ def write_episode(state, cfg, genre) -> dict:
     sp = {
         "mode": "series",
         "series_id": series_id,
+        "registry_path": str(root / "characters.json"),
         "series_title": bible.title,
         "episode_in_season": ep,
         "episode_title": episode.episode_title,
@@ -310,6 +311,7 @@ def write_standalone(state, cfg, genre) -> dict:
     locations = {loc.location_id: loc for loc in story.locations}
     sp = {
         "mode": "standalone",
+        "registry_path": str(_series_path(story_id) / "characters.json"),
         "series_title": story.title,
         "topic": story.topic,
         "genre": genre["id"],

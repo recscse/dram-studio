@@ -37,12 +37,16 @@
   ],
   "max_locations": 4,
   "llm": {
-    "providers": [
-      "gemini",
-      "groq"
+    "chain": [
+      [
+        "groq",
+        "openai/gpt-oss-120b"
+      ],
+      [
+        "groq",
+        "llama-3.3-70b-versatile"
+      ]
     ],
-    "gemini_model": "gemini-2.5-flash",
-    "groq_model": "openai/gpt-oss-120b",
     "repair_attempts": 2
   },
   "voices": {
@@ -106,5 +110,19 @@
       "visual_style": "cinematic live-action, shallow depth of field, natural color grade",
       "image_model": "flux-realism"
     }
+  },
+  "modal": {
+    "app": "drama-studio-gpu",
+    "gpu": "L40S",
+    "animated_shots_per_episode": 6,
+    "keyframe_size": [
+      768,
+      1344
+    ],
+    "video_size": [
+      480,
+      832
+    ],
+    "ip_adapter_scale": 0.6
   }
 }
