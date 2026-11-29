@@ -47,7 +47,7 @@ def _groq(prompt: str, model: str, temperature: float) -> str:
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"},
         temperature=temperature,
-        max_tokens=8000,
+        max_tokens=int(os.environ.get("GROQ_MAX_TOKENS", "16000")),
     )
     return resp.choices[0].message.content
 

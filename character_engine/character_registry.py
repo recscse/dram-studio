@@ -18,6 +18,7 @@ class CharacterProfile(BaseModel):
     personality: str = ""
     voice_profile: str = "hi-IN-MadhurNeural"
     voice_pitch: int = 0
+    tts_speaker: str = ""
     seed: int = 0
     reference_images: List[str] = Field(default_factory=list)
     expression_references: Dict[str, str] = Field(default_factory=dict)

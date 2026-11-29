@@ -81,10 +81,14 @@ def _write(path: Path, obj) -> None:
 def _assign_voices(characters, cfg, registry: CharacterRegistry, series_id: str):
     """Give each character one fixed voice; same-gender characters get distinct pitch offsets."""
     pools = cfg["voices"]
+    parler = cfg.get("tts", {}).get("speakers", {})
     used = {"male": 0, "female": 0}
     for c in characters:
         pool = pools.get(c.gender) or pools["male"]
-        voice, pitch = pool[used.get(c.gender, 0) % len(pool)]
+        idx = used.get(c.gender, 0)
+        voice, pitch = pool[idx % len(pool)]
+        spk_pool = parler.get(c.gender) or parler.get("male") or [""]
+        tts_speaker = spk_pool[idx % len(spk_pool)]
         used[c.gender] = used.get(c.gender, 0) + 1
         registry.register(CharacterProfile(
             character_id=c.character_id,
@@ -97,6 +101,7 @@ def _assign_voices(characters, cfg, registry: CharacterRegistry, series_id: str)
             personality=c.personality,
             voice_profile=voice,
             voice_pitch=int(pitch),
+            tts_speaker=tts_speaker,
             seed=stable_seed(series_id, c.character_id),
         ))
 
@@ -188,6 +193,7 @@ def _render_shots(shots, registry: CharacterRegistry, locations: dict, genre, cf
             "motion_prompt": _clean(s.motion_prompt),
             "voice": speaker.voice_profile,
             "voice_pitch": speaker.voice_pitch,
+            "tts_speaker": speaker.tts_speaker,
             "character_seed": focus.seed,
             "reference_images": list(focus.reference_images),
         })

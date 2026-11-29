@@ -136,5 +136,36 @@
     "ip_adapter_scale": 0.6
   },
   "reaction_shots_per_episode": 3,
-  "compile_full_season": true
+  "compile_full_season": true,
+  "tts": {
+    "engine": "indic_parler",
+    "app": "drama-studio-av",
+    "speakers": {
+      "male": [
+        "Rohit",
+        "Aman"
+      ],
+      "female": [
+        "Divya",
+        "Rani"
+      ]
+    }
+  },
+  "lipsync": {
+    "enabled": true,
+    "app": "drama-studio-av"
+  },
+  "studio": {
+    "scenes": 10,
+    "sec_min": 6,
+    "sec_max": 8,
+    "duration": 80,
+    "words_per_sec": 2.2,
+    "characters": [
+      3,
+      6
+    ],
+    "resolution": "720p",
+    "veo_model": "veo-3.1-fast-generate-preview"
+  }
 }

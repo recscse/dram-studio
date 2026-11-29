@@ -84,19 +84,61 @@ def _tts(text, cfg, out):
         raise RuntimeError("empty TTS output")
 
 
+EMOTION_DESC = {
+    "angry": "a sharp, angry, emotionally intense tone at a fast pace",
+    "shocked": "a shocked, breathless, disbelieving tone",
+    "crying": "a tearful, trembling, heartbroken tone at a slow pace",
+    "whisper": "a soft, secretive whisper with tension",
+    "sarcastic": "a mocking, sarcastic, confident tone",
+    "calm": "a calm, steady, controlled tone at a moderate pace",
+    "tense": "a tense, worried, urgent tone",
+}
+
+
+def _parler_batch(shots, vdir, seed_base=0):
+    """Hindi voices via Indic Parler-TTS on Modal. Returns {shot_id: raw wav path} or {} on failure."""
+    from common import load_config
+
+    tts_cfg = load_config().get("tts", {})
+    if tts_cfg.get("engine", "edge") != "indic_parler":
+        return {}
+    todo = [s for s in shots if not (vdir / f"shot_{s['shot_id']:02d}_raw.wav").exists()]
+    try:
+        if todo:
+            import modal
+            tts = modal.Cls.from_name(tts_cfg.get("app", "drama-studio-av"), "HindiTTS")()
+            items = []
+            for s in todo:
+                spk = s.get("tts_speaker") or ("Divya" if "Swara" in str(s.get("voice")) else "Rohit")
+                emo = EMOTION_DESC.get(str(s.get("emotion", "")).lower(), "an expressive dramatic tone")
+                items.append({"text": s["dialogue"], "seed": seed_base + s["shot_id"],
+                              "description": f"{spk} speaks in {emo}. Very clear close-up recording "
+                                             f"with no background noise."})
+            log(f"Audio: Indic Parler-TTS on Modal for {len(items)} lines")
+            for s, data in zip(todo, tts.speak.remote(items)):
+                (vdir / f"shot_{s['shot_id']:02d}_raw.wav").write_bytes(data)
+        return {s["shot_id"]: vdir / f"shot_{s['shot_id']:02d}_raw.wav" for s in shots}
+    except Exception as e:  # noqa: BLE001
+        log(f"Audio: Parler-TTS failed ({type(e).__name__}: {str(e)[:150]}); falling back to edge-tts")
+        return {}
+
+
 def build_voices(shots, workdir):
     """Per-shot emotional voice clip -> shot_XX.mp3 + padded shot_XX.wav. Sets shot['duration']."""
     vdir = workdir / "voice"
     vdir.mkdir(exist_ok=True)
+    parler = _parler_batch(shots, vdir)
     for s in shots:
-        raw_mp3 = vdir / f"shot_{s['shot_id']:02d}_raw.mp3"
+        raw_mp3 = parler.get(s["shot_id"]) or (vdir / f"shot_{s['shot_id']:02d}_raw.mp3")
         mp3 = vdir / f"shot_{s['shot_id']:02d}.mp3"
         wav = vdir / f"shot_{s['shot_id']:02d}.wav"
         emo = s.get("emotion") or s.get("mood", "angry")
-        _tts(s["dialogue"], _voice_cfg(s["speaker"], emo, s.get("voice"), s.get("voice_pitch")), raw_mp3)
+        if not parler:
+            _tts(s["dialogue"], _voice_cfg(s["speaker"], emo, s.get("voice"), s.get("voice_pitch")), raw_mp3)
         # Subtle timbre/formant shift on VILLAIN so he sounds clearly distinct from HERO
         af_timbre = "asetrate=44100*0.92,atempo=1.087," if s["speaker"] == "VILLAIN" else ""
-        ffmpeg(["-i", raw_mp3, "-af", f"{af_timbre}aresample={SR}", "-ar", SR, "-ac", 2, "-b:a", "192k", mp3])
+        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:"                "start_threshold=-45dB,areverse," if parler else ""
+        ffmpeg(["-i", raw_mp3, "-af", f"{trim}{af_timbre}aresample={SR}", "-ar", SR, "-ac", 2, "-b:a", "192k", mp3])
         ffmpeg(["-i", mp3, "-af", f"apad=pad_dur={PAUSE}", "-ar", SR, "-ac", 2, wav])
         s["voice_mp3"], s["voice_wav"] = str(mp3), str(wav)
         s["duration"] = round(probe_duration(wav), 3)
