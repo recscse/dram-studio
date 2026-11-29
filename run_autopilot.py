@@ -50,6 +50,27 @@ def cleanup_old_work(days=3, keep_ep=None):
             log(f"Cleanup: removed stale work folder {d.name}")
 
 
+def compile_season(sp, ep):
+    """When a series season finishes, stitch all its episodes into one '[FULL]' binge video."""
+    from story_engine.series_engine import SERIES_DIR
+
+    root = SERIES_DIR / sp["series_id"]
+    nums = [json.loads(f.read_text(encoding="utf-8")).get("episode_number") for f in sorted(root.glob("episode_*.json"))]
+    nums = [n for n in nums if n] + [ep]
+    eps = [OUTPUT / f"episode_{n}.mp4" for n in nums]
+    eps = [p for p in eps if p.exists()]
+    if len(eps) < 2:
+        log("Season compiler: fewer than 2 rendered episodes found; skipping.")
+        return None
+    lst = WORK / "season_concat.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n".replace("\\", "/") for p in eps), encoding="utf-8")
+    out = OUTPUT / f"FULL_{sp['series_id']}.mp4"
+    log(f"Season compiler: stitching {len(eps)} episodes -> {out.name}")
+    ffmpeg(["-f", "concat", "-safe", 0, "-i", lst, "-c", "copy", "-movflags", "+faststart", out])
+    log(f"Season compiler: created {out.name} ({probe_duration(out) / 60:.1f} min)")
+    return out
+
+
 def compile_movie(state):
     eps = sorted(
         OUTPUT.glob("episode_*.mp4"),
@@ -121,8 +142,9 @@ def render(state, fresh, clips_zip=None):
         log(f"[3/3] Upscaling Colab T4 GPU clips from {zpath} -> 1080x1920 + 35mm grain + Groq captions")
         vid = video_engine.assemble_from_colab_zip(zpath, shots, work, audio_engine.OUTRO, ep=ep)
     elif cfg.get("gpu_backend") == "modal":
-        log("[3/3] Rendering real moving scenes on Modal T4 GPU (RealVisXL + LTX-Video + Wav2Lip) -> 1080x1920")
-        vid = video_engine.assemble_from_modal(shots, work, audio_engine.OUTRO, ep=ep)
+        log("[3/3] Modal GPU: identity-locked keyframes + Wan 2.2 key-shot motion -> 1080x1920")
+        vid = video_engine.assemble_from_modal(shots, work, audio_engine.OUTRO, ep=ep,
+                                               registry_path=sp.get("registry_path"))
     else:
         log("[3/3] Local visual render (Pollinations.ai 768x1344 + seedance/FFmpeg motion)")
         video_engine.make_frames(shots, work, base_seed=ep * 100 + 200, model=sp.get("image_model", "flux-realism"))
@@ -224,11 +246,20 @@ def main():
     import publisher
     publisher.publish(out, sp, ep, privacy)
 
-    if a.compile_movie or ep % 7 == 0:
+    season_done = (sp.get("mode") == "series" and cfg.get("compile_full_season", True)
+                   and int(sp.get("episode_in_season", 0)) >= int(cfg["episodes_per_season"]))
+    if season_done:
+        movie = compile_season(sp, ep)
+        if movie:
+            title = f"[FULL] {sp['series_title']}"[:95]
+            desc = (f"{sp['series_title']} - all {cfg['episodes_per_season']} episodes in one video.\n"
+                    f"{sp.get('youtube_description', '')}")
+            publisher.publish_compilation(movie, title, desc, privacy)
+    elif a.compile_movie or (sp.get("mode") != "series" and ep % 7 == 0):
         movie = compile_movie(state)
         if movie:
-            title = f"Hindi Standalone Stories | Full Mini-Movie Compilation"
-            desc = f"Watch the full mini-movie compilation of our best standalone stories!\n#HindiStories #FullMovie #Drama"
+            title = "Hindi Stories | Full Mini-Movie Compilation"
+            desc = "Watch the full mini-movie compilation of our best stories!\n#HindiStories #FullMovie #Drama"
             publisher.publish_compilation(movie, title, desc, privacy)
 
     director.advance_series(state, sp)

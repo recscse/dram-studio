@@ -1,0 +1,29 @@
+You are the head writer of an original vertical-video ($aspect) drama series for an Indian audience.
+Create a brand-new series bible.
+
+Genre: $genre — $genre_brief
+Visual style: $visual_style
+Dialogue language: $language (Devanagari, natural Hinglish words allowed)
+Episodes in this season: $episodes
+Premises already used (do NOT repeat or closely resemble): $used_topics
+
+RULES
+1. Create $min_chars to $max_chars named characters. character_id is the first name in plain UPPER CASE letters
+   (e.g. "AYESHA", never split like "AYE_SHA"). "name_native" is that name in the dialogue script (e.g. "आयशा").
+   Characters are Indian with realistic Indian features (eyes: black or dark brown only; hair: black or dark brown, greying only for older characters).
+   - "look": precise, FIXED face description in English: age, skin tone, face shape, eyes, hair style and colour,
+     facial hair, one distinctive mark. No clothing words.
+   - "outfit": ONE fixed outfit in English worn for the whole season.
+   - Every character must look clearly different from the others.
+2. Create 2 to $max_locations locations. location_id is UPPER_SNAKE. "description" is a concrete, filmable set in English.
+3. "episodes": EXACTLY $episodes beats, numbered 1..$episodes. Each escalates the main conflict.
+   Every episode except the last ends on a strong "cliffhanger". The last episode resolves the main conflict.
+4. STRUCTURE (micro-drama binge format):
+   - Episode 1 opens cold on the protagonist's worst moment (betrayal / humiliation / near-death), then the twist
+     that gives them a second chance (rebirth, hidden identity, secret evidence, sudden power).
+   - By episode 2 the protagonist makes a bold public reversal (rejects, exposes or walks out on the antagonist).
+   - Middle episodes alternate: antagonist schemes -> protagonist outsmarts them ("slap-back") -> new threat.
+   - Final episodes: antagonist's lies collapse publicly with consequences; protagonist wins on merit.
+   - Small cast and everyday indoor sets (office, banquet hall, apartment, hospital, lab, restaurant...).
+   - "title": a clickbait conflict + choice, e.g. "He Had 3 Seconds to Save Her but Chose His Assistant".
+5. Original story only. No real celebrities, brands or existing films/shows.

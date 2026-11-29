@@ -1,0 +1,12 @@
+You maintain the continuity log of the series "$title".
+
+PREVIOUS MEMORY:
+$memory
+
+EPISODE $episode THAT JUST AIRED:
+$screenplay
+
+Update the memory:
+- "story_so_far": concise English summary of the WHOLE story up to and including this episode (max 180 words).
+- "open_threads": unresolved mysteries, promises and conflicts still open (drop resolved ones).
+- "character_states": for each character_id, their current situation, injuries, knowledge, relationships.

@@ -39,8 +39,11 @@ SCORES = {
 STING = "0.9*sin(2*PI*(80*exp(-1.5*t))*t)*exp(-1.2*t)+0.3*sin(2*PI*40*t)*exp(-0.8*t)"
 
 
-def _voice_cfg(speaker, emotion):
-    voice, base_pitch = BASE_VOICES.get(speaker, BASE_VOICES["HERO"])
+def _voice_cfg(speaker, emotion, voice=None, base_pitch=None):
+    """Per-character voice from the registry (shot['voice']), else legacy role map."""
+    if not voice:
+        voice, base_pitch = BASE_VOICES.get(speaker, BASE_VOICES["HERO"])
+    base_pitch = int(base_pitch or 0)
     rate, emo_pitch = EMOTION_PROSODY.get(str(emotion or "").lower(), ("+4%", 0))
     return {"voice": voice, "rate": rate, "pitch": f"{base_pitch + emo_pitch:+d}Hz"}
 
@@ -90,7 +93,7 @@ def build_voices(shots, workdir):
         mp3 = vdir / f"shot_{s['shot_id']:02d}.mp3"
         wav = vdir / f"shot_{s['shot_id']:02d}.wav"
         emo = s.get("emotion") or s.get("mood", "angry")
-        _tts(s["dialogue"], _voice_cfg(s["speaker"], emo), raw_mp3)
+        _tts(s["dialogue"], _voice_cfg(s["speaker"], emo, s.get("voice"), s.get("voice_pitch")), raw_mp3)
         # Subtle timbre/formant shift on VILLAIN so he sounds clearly distinct from HERO
         af_timbre = "asetrate=44100*0.92,atempo=1.087," if s["speaker"] == "VILLAIN" else ""
         ffmpeg(["-i", raw_mp3, "-af", f"{af_timbre}aresample={SR}", "-ar", SR, "-ac", 2, "-b:a", "192k", mp3])

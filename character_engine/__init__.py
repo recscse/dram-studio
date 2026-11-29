@@ -1,4 +1,4 @@
-"""Character identity and consistency engine."""
-from character_engine.character_registry import CharacterAppearance, CharacterProfile, CharacterRegistry
+"""Character engine: persistent character identity registry."""
+from character_engine.character_registry import CharacterProfile, CharacterRegistry, stable_seed
 
-__all__ = ["CharacterAppearance", "CharacterProfile", "CharacterRegistry"]
+__all__ = ["CharacterProfile", "CharacterRegistry", "stable_seed"]

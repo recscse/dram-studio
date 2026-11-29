@@ -1,5 +1,4 @@
 {
-  "mode": "auto_rotate",
   "format": "short",
   "language": "hindi",
   "visual_style": "live_action",
@@ -7,14 +6,135 @@
   "aspect_ratio": "9:16",
   "upload_privacy": "public",
   "gpu_backend": "modal",
-  "story_mode": "complete_standalone_rotating",
+  "story_mode": "series",
   "auto_upload": true,
   "genre_rotation": [
+    "revenge_romance",
     "thriller",
     "family_drama",
     "horror_folklore",
     "mythology",
     "informative_facts",
     "short_movie"
-  ]
+  ],
+  "shot_count": 12,
+  "seconds_per_shot": 5,
+  "words_per_shot": [
+    10,
+    14
+  ],
+  "emotions": [
+    "angry",
+    "shocked",
+    "crying",
+    "whisper",
+    "sarcastic",
+    "calm",
+    "tense"
+  ],
+  "characters_per_series": [
+    4,
+    6
+  ],
+  "max_locations": 6,
+  "llm": {
+    "chain": [
+      [
+        "groq",
+        "openai/gpt-oss-120b"
+      ],
+      [
+        "groq",
+        "qwen/qwen3.8-27b"
+      ],
+      [
+        "groq",
+        "openai/gpt-oss-20b"
+      ]
+    ],
+    "repair_attempts": 2
+  },
+  "voices": {
+    "male": [
+      [
+        "hi-IN-MadhurNeural",
+        0
+      ],
+      [
+        "hi-IN-MadhurNeural",
+        -8
+      ],
+      [
+        "hi-IN-MadhurNeural",
+        6
+      ]
+    ],
+    "female": [
+      [
+        "hi-IN-SwaraNeural",
+        0
+      ],
+      [
+        "hi-IN-SwaraNeural",
+        6
+      ],
+      [
+        "hi-IN-SwaraNeural",
+        -6
+      ]
+    ]
+  },
+  "genres": {
+    "revenge_romance": {
+      "brief": "rebirth / second-chance revenge romance: betrayed heroine gets a second chance, publicly rejects the cheating partner and his scheming favourite, rises in her career and wins true love, while the villains' lies destroy them",
+      "visual_style": "glossy modern live-action drama, soft key light, shallow depth of field, elegant corporate and luxury interiors",
+      "image_model": "flux-realism"
+    },
+    "thriller": {
+      "brief": "gripping Indian psychological thriller with escalating secrets and twists",
+      "visual_style": "raw 35mm live-action cinema, natural skin texture, moody night lighting",
+      "image_model": "flux-realism"
+    },
+    "family_drama": {
+      "brief": "intense Indian family drama of betrayal, sacrifice and hidden truths",
+      "visual_style": "warm naturalistic live-action cinema, soft window light, intimate framing",
+      "image_model": "flux-realism"
+    },
+    "horror_folklore": {
+      "brief": "chilling Indian supernatural folklore and haunted legend",
+      "visual_style": "eerie Indian neo-noir mist, lantern light, deep shadows",
+      "image_model": "flux-realism"
+    },
+    "mythology": {
+      "brief": "epic Indian mythological saga retold with human emotion",
+      "visual_style": "grand cinematic epic, golden hour light, ornate ancient sets",
+      "image_model": "flux-realism"
+    },
+    "informative_facts": {
+      "brief": "dramatised untold real-world mystery with mind-blowing reveals",
+      "visual_style": "atmospheric documentary realism, dramatic shadows",
+      "image_model": "flux-realism"
+    },
+    "short_movie": {
+      "brief": "emotional Indian slice-of-life short film with a powerful payoff",
+      "visual_style": "cinematic live-action, shallow depth of field, natural color grade",
+      "image_model": "flux-realism"
+    }
+  },
+  "modal": {
+    "app": "drama-studio-gpu",
+    "gpu": "L40S",
+    "animated_shots_per_episode": 6,
+    "keyframe_size": [
+      768,
+      1344
+    ],
+    "video_size": [
+      480,
+      832
+    ],
+    "ip_adapter_scale": 0.6
+  },
+  "reaction_shots_per_episode": 3,
+  "compile_full_season": true
 }
