@@ -1,0 +1,21 @@
+# Local tooling & index
+.codive/
+
+# Generated media & working directories
+output/
+temp/
+work/
+*.mp4
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
