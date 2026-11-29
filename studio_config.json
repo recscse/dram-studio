@@ -1,0 +1,20 @@
+{
+  "mode": "auto_rotate",
+  "format": "short",
+  "language": "hindi",
+  "visual_style": "live_action",
+  "episodes_per_season": 15,
+  "aspect_ratio": "9:16",
+  "upload_privacy": "public",
+  "gpu_backend": "modal",
+  "story_mode": "complete_standalone_rotating",
+  "auto_upload": true,
+  "genre_rotation": [
+    "thriller",
+    "family_drama",
+    "horror_folklore",
+    "mythology",
+    "informative_facts",
+    "short_movie"
+  ]
+}

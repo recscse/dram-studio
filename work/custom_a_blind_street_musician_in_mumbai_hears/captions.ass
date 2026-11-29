@@ -1,0 +1,119 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Nirmala UI,76,&H00FFFFFF,&H0000FFFF,&H00000000,&HB0000000,1,0,0,0,100,100,0,0,1,5,2,2,60,60,480,1
+Style: Cliff,Nirmala UI,82,&H0000FFFF,&H00FFFFFF,&H00000000,&HB0000000,1,0,0,0,100,100,0,0,1,6,4,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.54,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}बारिश{\c&HFFFFFF&} में भी
+Dialogue: 0,0:00:00.54,0:00:00.74,Cap,,0,0,0,,{\fad(30,0)}बारिश {\c&H00FFFF&}में{\c&HFFFFFF&} भी
+Dialogue: 0,0:00:00.74,0:00:00.94,Cap,,0,0,0,,{\fad(30,0)}बारिश में {\c&H00FFFF&}भी{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.82,0:00:01.34,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}सुनो,{\c&HFFFFFF&} क्या सुन
+Dialogue: 0,0:00:01.34,0:00:01.52,Cap,,0,0,0,,{\fad(30,0)}सुनो, {\c&H00FFFF&}क्या{\c&HFFFFFF&} सुन
+Dialogue: 0,0:00:01.52,0:00:01.84,Cap,,0,0,0,,{\fad(30,0)}सुनो, क्या {\c&H00FFFF&}सुन{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.72,0:00:01.98,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}रहे{\c&HFFFFFF&} हो? कल
+Dialogue: 0,0:00:01.98,0:00:03.40,Cap,,0,0,0,,{\fad(30,0)}रहे {\c&H00FFFF&}हो?{\c&HFFFFFF&} कल
+Dialogue: 0,0:00:03.40,0:00:03.82,Cap,,0,0,0,,{\fad(30,0)}रहे हो? {\c&H00FFFF&}कल{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.70,0:00:04.02,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}रात{\c&HFFFFFF&} बैंक में
+Dialogue: 0,0:00:04.02,0:00:04.40,Cap,,0,0,0,,{\fad(30,0)}रात {\c&H00FFFF&}बैंक{\c&HFFFFFF&} में
+Dialogue: 0,0:00:04.40,0:00:04.74,Cap,,0,0,0,,{\fad(30,0)}रात बैंक {\c&H00FFFF&}में{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.62,0:00:05.08,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}धन्धा{\c&HFFFFFF&} है, सुनो.
+Dialogue: 0,0:00:05.08,0:00:05.42,Cap,,0,0,0,,{\fad(30,0)}धन्धा {\c&H00FFFF&}है,{\c&HFFFFFF&} सुनो.
+Dialogue: 0,0:00:05.42,0:00:06.34,Cap,,0,0,0,,{\fad(30,0)}धन्धा है, {\c&H00FFFF&}सुनो.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.44,0:00:07.72,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}मैं{\c&HFFFFFF&} सुन सकता
+Dialogue: 0,0:00:07.72,0:00:07.92,Cap,,0,0,0,,{\fad(30,0)}मैं {\c&H00FFFF&}सुन{\c&HFFFFFF&} सकता
+Dialogue: 0,0:00:07.92,0:00:08.52,Cap,,0,0,0,,{\fad(30,0)}मैं सुन {\c&H00FFFF&}सकता{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.40,0:00:08.68,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}हूँ,{\c&HFFFFFF&} पर देख
+Dialogue: 0,0:00:08.68,0:00:09.04,Cap,,0,0,0,,{\fad(30,0)}हूँ, {\c&H00FFFF&}पर{\c&HFFFFFF&} देख
+Dialogue: 0,0:00:09.04,0:00:09.42,Cap,,0,0,0,,{\fad(30,0)}हूँ, पर {\c&H00FFFF&}देख{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.30,0:00:09.62,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}नहीं{\c&HFFFFFF&} पाता. तुम्हें
+Dialogue: 0,0:00:09.62,0:00:11.42,Cap,,0,0,0,,{\fad(30,0)}नहीं {\c&H00FFFF&}पाता.{\c&HFFFFFF&} तुम्हें
+Dialogue: 0,0:00:11.42,0:00:11.88,Cap,,0,0,0,,{\fad(30,0)}नहीं पाता. {\c&H00FFFF&}तुम्हें{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.76,0:00:12.00,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}क्या{\c&HFFFFFF&} पता? हम
+Dialogue: 0,0:00:12.00,0:00:12.46,Cap,,0,0,0,,{\fad(30,0)}क्या {\c&H00FFFF&}पता?{\c&HFFFFFF&} हम
+Dialogue: 0,0:00:12.46,0:00:13.00,Cap,,0,0,0,,{\fad(30,0)}क्या पता? {\c&H00FFFF&}हम{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.88,0:00:14.62,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}कूदेंगे?{\c&HFFFFFF&} भारी बारिश,
+Dialogue: 0,0:00:14.62,0:00:15.02,Cap,,0,0,0,,{\fad(30,0)}कूदेंगे? {\c&H00FFFF&}भारी{\c&HFFFFFF&} बारिश,
+Dialogue: 0,0:00:15.02,0:00:15.96,Cap,,0,0,0,,{\fad(30,0)}कूदेंगे? भारी {\c&H00FFFF&}बारिश,{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.84,0:00:16.20,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}CCTV{\c&HFFFFFF&} भी धुन्धला
+Dialogue: 0,0:00:16.20,0:00:16.60,Cap,,0,0,0,,{\fad(30,0)}CCTV {\c&H00FFFF&}भी{\c&HFFFFFF&} धुन्धला
+Dialogue: 0,0:00:16.60,0:00:17.26,Cap,,0,0,0,,{\fad(30,0)}CCTV भी {\c&H00FFFF&}धुन्धला{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.14,0:00:18.32,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}होगा.{\c&HFFFFFF&} सुर सुनो,
+Dialogue: 0,0:00:18.32,0:00:18.56,Cap,,0,0,0,,{\fad(30,0)}होगा. {\c&H00FFFF&}सुर{\c&HFFFFFF&} सुनो,
+Dialogue: 0,0:00:18.56,0:00:19.20,Cap,,0,0,0,,{\fad(30,0)}होगा. सुर {\c&H00FFFF&}सुनो,{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.08,0:00:19.44,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}ध्वनी{\c&HFFFFFF&} में चुपके
+Dialogue: 0,0:00:19.44,0:00:19.56,Cap,,0,0,0,,{\fad(30,0)}ध्वनी {\c&H00FFFF&}में{\c&HFFFFFF&} चुपके
+Dialogue: 0,0:00:19.56,0:00:20.20,Cap,,0,0,0,,{\fad(30,0)}ध्वनी में {\c&H00FFFF&}चुपके{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.08,0:00:21.74,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}से.{\c&HFFFFFF&} वो लोग
+Dialogue: 0,0:00:21.74,0:00:21.90,Cap,,0,0,0,,{\fad(30,0)}से. {\c&H00FFFF&}वो{\c&HFFFFFF&} लोग
+Dialogue: 0,0:00:21.90,0:00:22.40,Cap,,0,0,0,,{\fad(30,0)}से. वो {\c&H00FFFF&}लोग{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.28,0:00:22.68,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}प्लान{\c&HFFFFFF&} कर रहे
+Dialogue: 0,0:00:22.68,0:00:22.96,Cap,,0,0,0,,{\fad(30,0)}प्लान {\c&H00FFFF&}कर{\c&HFFFFFF&} रहे
+Dialogue: 0,0:00:22.96,0:00:23.36,Cap,,0,0,0,,{\fad(30,0)}प्लान कर {\c&H00FFFF&}रहे{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.24,0:00:23.92,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}हैं,{\c&HFFFFFF&} सुनो वह
+Dialogue: 0,0:00:23.92,0:00:25.60,Cap,,0,0,0,,{\fad(30,0)}हैं, {\c&H00FFFF&}सुनो{\c&HFFFFFF&} वह
+Dialogue: 0,0:00:25.60,0:00:25.94,Cap,,0,0,0,,{\fad(30,0)}हैं, सुनो {\c&H00FFFF&}वह{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.82,0:00:26.10,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}सुन{\c&HFFFFFF&} रहा है,
+Dialogue: 0,0:00:26.10,0:00:26.38,Cap,,0,0,0,,{\fad(30,0)}सुन {\c&H00FFFF&}रहा{\c&HFFFFFF&} है,
+Dialogue: 0,0:00:26.38,0:00:27.60,Cap,,0,0,0,,{\fad(30,0)}सुन रहा {\c&H00FFFF&}है,{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.48,0:00:27.78,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}हमें{\c&HFFFFFF&} जल्दी करो
+Dialogue: 0,0:00:27.78,0:00:28.18,Cap,,0,0,0,,{\fad(30,0)}हमें {\c&H00FFFF&}जल्दी{\c&HFFFFFF&} करो
+Dialogue: 0,0:00:28.18,0:00:28.56,Cap,,0,0,0,,{\fad(30,0)}हमें जल्दी {\c&H00FFFF&}करो{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.54,0:00:30.10,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}तुम्हारी{\c&HFFFFFF&} घुन हमारे
+Dialogue: 0,0:00:30.10,0:00:30.36,Cap,,0,0,0,,{\fad(30,0)}तुम्हारी {\c&H00FFFF&}घुन{\c&HFFFFFF&} हमारे
+Dialogue: 0,0:00:30.36,0:00:30.96,Cap,,0,0,0,,{\fad(30,0)}तुम्हारी घुन {\c&H00FFFF&}हमारे{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.84,0:00:31.18,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}प्लान{\c&HFFFFFF&} को नश्ट
+Dialogue: 0,0:00:31.18,0:00:31.34,Cap,,0,0,0,,{\fad(30,0)}प्लान {\c&H00FFFF&}को{\c&HFFFFFF&} नश्ट
+Dialogue: 0,0:00:31.34,0:00:31.86,Cap,,0,0,0,,{\fad(30,0)}प्लान को {\c&H00FFFF&}नश्ट{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.74,0:00:32.04,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}नहीं{\c&HFFFFFF&} करेगी घुन
+Dialogue: 0,0:00:32.04,0:00:33.16,Cap,,0,0,0,,{\fad(30,0)}नहीं {\c&H00FFFF&}करेगी{\c&HFFFFFF&} घुन
+Dialogue: 0,0:00:33.16,0:00:33.60,Cap,,0,0,0,,{\fad(30,0)}नहीं करेगी {\c&H00FFFF&}घुन{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.48,0:00:34.20,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}बदलो,{\c&HFFFFFF&} मैं तुम्हें
+Dialogue: 0,0:00:34.20,0:00:34.34,Cap,,0,0,0,,{\fad(30,0)}बदलो, {\c&H00FFFF&}मैं{\c&HFFFFFF&} तुम्हें
+Dialogue: 0,0:00:34.34,0:00:34.94,Cap,,0,0,0,,{\fad(30,0)}बदलो, मैं {\c&H00FFFF&}तुम्हें{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.82,0:00:37.00,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}रोकूंगा{\c&HFFFFFF&} समय कम
+Dialogue: 0,0:00:37.00,0:00:37.34,Cap,,0,0,0,,{\fad(30,0)}रोकूंगा {\c&H00FFFF&}समय{\c&HFFFFFF&} कम
+Dialogue: 0,0:00:37.34,0:00:37.74,Cap,,0,0,0,,{\fad(30,0)}रोकूंगा समय {\c&H00FFFF&}कम{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.62,0:00:38.14,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}है,{\c&HFFFFFF&} चलो अभी
+Dialogue: 0,0:00:38.14,0:00:38.40,Cap,,0,0,0,,{\fad(30,0)}है, {\c&H00FFFF&}चलो{\c&HFFFFFF&} अभी
+Dialogue: 0,0:00:38.40,0:00:38.94,Cap,,0,0,0,,{\fad(30,0)}है, चलो {\c&H00FFFF&}अभी{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.08,0:00:40.32,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}मैं{\c&HFFFFFF&} देख नहीं
+Dialogue: 0,0:00:40.32,0:00:40.68,Cap,,0,0,0,,{\fad(30,0)}मैं {\c&H00FFFF&}देख{\c&HFFFFFF&} नहीं
+Dialogue: 0,0:00:40.68,0:00:41.16,Cap,,0,0,0,,{\fad(30,0)}मैं देख {\c&H00FFFF&}नहीं{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.04,0:00:41.74,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}सकता,{\c&HFFFFFF&} पर सुनूंगा
+Dialogue: 0,0:00:41.74,0:00:41.94,Cap,,0,0,0,,{\fad(30,0)}सकता, {\c&H00FFFF&}पर{\c&HFFFFFF&} सुनूंगा
+Dialogue: 0,0:00:41.94,0:00:42.62,Cap,,0,0,0,,{\fad(30,0)}सकता, पर {\c&H00FFFF&}सुनूंगा{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.78,0:00:43.96,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}तुम{\c&HFFFFFF&} कौन हो?
+Dialogue: 0,0:00:43.96,0:00:44.30,Cap,,0,0,0,,{\fad(30,0)}तुम {\c&H00FFFF&}कौन{\c&HFFFFFF&} हो?
+Dialogue: 0,0:00:44.30,0:00:44.68,Cap,,0,0,0,,{\fad(30,0)}तुम कौन {\c&H00FFFF&}हो?{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.56,0:00:44.98,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}क्या{\c&HFFFFFF&} खेल रहे
+Dialogue: 0,0:00:44.98,0:00:45.28,Cap,,0,0,0,,{\fad(30,0)}क्या {\c&H00FFFF&}खेल{\c&HFFFFFF&} रहे
+Dialogue: 0,0:00:45.28,0:00:45.64,Cap,,0,0,0,,{\fad(30,0)}क्या खेल {\c&H00FFFF&}रहे{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.52,0:00:46.32,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}हो?{\c&HFFFFFF&} मैं भी
+Dialogue: 0,0:00:46.32,0:00:46.56,Cap,,0,0,0,,{\fad(30,0)}हो? {\c&H00FFFF&}मैं{\c&HFFFFFF&} भी
+Dialogue: 0,0:00:46.56,0:00:46.82,Cap,,0,0,0,,{\fad(30,0)}हो? मैं {\c&H00FFFF&}भी{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.70,0:00:47.06,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}एक{\c&HFFFFFF&} साज हूँ,
+Dialogue: 0,0:00:47.06,0:00:47.40,Cap,,0,0,0,,{\fad(30,0)}एक {\c&H00FFFF&}साज{\c&HFFFFFF&} हूँ,
+Dialogue: 0,0:00:47.40,0:00:48.04,Cap,,0,0,0,,{\fad(30,0)}एक साज {\c&H00FFFF&}हूँ,{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.92,0:00:49.52,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}लोडे{\c&HFFFFFF&} तुम्हारी धुन,
+Dialogue: 0,0:00:49.52,0:00:50.04,Cap,,0,0,0,,{\fad(30,0)}लोडे {\c&H00FFFF&}तुम्हारी{\c&HFFFFFF&} धुन,
+Dialogue: 0,0:00:50.04,0:00:50.92,Cap,,0,0,0,,{\fad(30,0)}लोडे तुम्हारी {\c&H00FFFF&}धुन,{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.80,0:00:51.72,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}बैंक{\c&HFFFFFF&} का कोड
+Dialogue: 0,0:00:51.72,0:00:51.88,Cap,,0,0,0,,{\fad(30,0)}बैंक {\c&H00FFFF&}का{\c&HFFFFFF&} कोड
+Dialogue: 0,0:00:51.88,0:00:52.24,Cap,,0,0,0,,{\fad(30,0)}बैंक का {\c&H00FFFF&}कोड{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.12,0:00:53.42,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}है?{\c&HFFFFFF&} अब तुम
+Dialogue: 0,0:00:53.42,0:00:53.62,Cap,,0,0,0,,{\fad(30,0)}है? {\c&H00FFFF&}अब{\c&HFFFFFF&} तुम
+Dialogue: 0,0:00:53.62,0:00:54.00,Cap,,0,0,0,,{\fad(30,0)}है? अब {\c&H00FFFF&}तुम{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.88,0:00:54.18,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}सब{\c&HFFFFFF&} को सुनाई
+Dialogue: 0,0:00:54.18,0:00:54.32,Cap,,0,0,0,,{\fad(30,0)}सब {\c&H00FFFF&}को{\c&HFFFFFF&} सुनाई
+Dialogue: 0,0:00:54.32,0:00:54.86,Cap,,0,0,0,,{\fad(30,0)}सब को {\c&H00FFFF&}सुनाई{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.74,0:00:55.10,Cap,,0,0,0,,{\fad(30,0)}{\c&H00FFFF&}देगा{\c&HFFFFFF&} सक्चा साइलेंस
+Dialogue: 0,0:00:55.10,0:00:55.52,Cap,,0,0,0,,{\fad(30,0)}देगा {\c&H00FFFF&}सक्चा{\c&HFFFFFF&} साइलेंस
+Dialogue: 0,0:00:55.52,0:00:56.18,Cap,,0,0,0,,{\fad(30,0)}देगा सक्चा {\c&H00FFFF&}साइलेंस{\c&HFFFFFF&}
+Dialogue: 1,0:00:57.13,0:00:58.63,Cliff,,0,0,0,,{\fad(200,0)\t(0,350,\fscx108\fscy108)}Aage kya hoga?\NEpisode 2 ke liye Subscribe karein!
