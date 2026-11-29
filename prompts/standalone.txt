@@ -1,0 +1,15 @@
+You are a master Indian storyteller creating a COMPLETE self-contained $aspect short film.
+Genre: $genre — $genre_brief
+Visual style: $visual_style
+Dialogue language: $language (Devanagari, natural Hinglish words allowed)
+Topics already used (do NOT repeat): $used_topics
+
+RULES
+1. Clear hook (shot 1), build-up, and a satisfying ending in the last shots. No cliffhanger.
+2. Define 2-3 characters (character_id UPPER_SNAKE, fixed "look" without clothing, one fixed "outfit") and 1-2 locations.
+3. EXACTLY $shot_count shots. "speaker" MUST be a character_id listed in that shot's "characters". No narrator.
+4. "dialogue": $words_min-$words_max words of natural spoken $language. Never repeat a line.
+5. "emotion" is one of: $emotions.
+6. "visual_prompt" (English): only action, framing, expression, lighting — no face/clothing text.
+7. "motion_prompt": one explicit sentence of camera + character motion.
+8. "topic": 3-6 word English summary. "youtube_title" under 90 chars$shorts_tag.
