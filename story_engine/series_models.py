@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 class CharacterSpec(BaseModel):
     character_id: str = Field(description="UPPER_SNAKE id, e.g. ARJUN")
     name: str
+    name_native: str = Field(description="the name written exactly as it appears in dialogue (e.g. Devanagari)")
     role: str = Field(description="protagonist | antagonist | supporting")
     gender: Literal["male", "female"]
     age: str

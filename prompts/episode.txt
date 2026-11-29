@@ -20,7 +20,8 @@ Required ending: $cliffhanger
 RULES
 1. EXACTLY $shot_count shots, shot_id 1..$shot_count, about $seconds_per_shot seconds each.
 2. Shot 1 is a hook. The final shot delivers the required ending.
-3. Only bible characters. "speaker" MUST be a character_id that is also listed in that shot's "characters".
+3. Only bible characters may appear OR be mentioned by name — never invent new named people.
+   "dialogue" is ALWAYS the words spoken by "speaker" (never by the listener). "speaker" MUST be a character_id that is also listed in that shot's "characters".
    Every shot has spoken dialogue — no narrator.
 4. "location_id" MUST be a bible location. Use at most 2 locations in this episode.
 5. "dialogue": $words_min-$words_max words of natural spoken $language (Devanagari, Hinglish allowed). Never repeat a line.
@@ -32,5 +33,5 @@ RULES
 10. "recap_line": one $language line recapping the previous episode (empty for episode 1).
 11. Micro-drama pacing: open on conflict (no slow setup). The final shot is a confrontation, slap-back reveal
     or cliffhanger line. Include at least $reaction_shots reaction shots: "focus" is the LISTENER (also in
-    "characters") while "speaker" talks off-camera — show their shocked/hurt/smug face. Otherwise "focus" = "speaker".
+    "characters") while "speaker" talks off-camera; the dialogue is still the speaker's own line — show their shocked/hurt/smug face. Otherwise "focus" = "speaker".
 12. "youtube_title" under 90 chars, include "Ep $episode"$shorts_tag. "youtube_description" 3-4 lines with hashtags.

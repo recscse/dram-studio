@@ -45,7 +45,11 @@
       ],
       [
         "groq",
-        "llama-3.3-70b-versatile"
+        "qwen/qwen3.8-27b"
+      ],
+      [
+        "groq",
+        "openai/gpt-oss-20b"
       ]
     ],
     "repair_attempts": 2

@@ -99,6 +99,12 @@ def generate(
             except (ValidationError, json.JSONDecodeError) as e:
                 msg = str(e)[:1500]
             except Exception as e:  # noqa: BLE001  (network / quota)
+                if "json_validate_failed" in str(e):  # provider-side malformed JSON: retry, don't give up
+                    msg = "your output was not valid JSON; return one complete, valid JSON object"
+                    log(f"  ! {name}/{model} produced malformed JSON (attempt {attempt + 1}), retrying")
+                    p = f"{full_prompt}\n\n{msg}"
+                    errors.append(f"{name}/{model}: malformed JSON")
+                    continue
                 errors.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
                 log(f"  ! {name} call failed: {type(e).__name__}: {str(e)[:150]}")
                 break

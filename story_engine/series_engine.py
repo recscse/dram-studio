@@ -117,8 +117,9 @@ def _check_cast(characters, locations):
     return errs
 
 
-def _check_shots(shots, char_ids, loc_ids, cfg, max_locations=None):
+def _check_shots(shots, char_ids, loc_ids, cfg, max_locations=None, native_names=None):
     errs = []
+    native_names = native_names or {}
     n = cfg["shot_count"]
     if len(shots) != n:
         errs.append(f"need exactly {n} shots, got {len(shots)}")
@@ -129,6 +130,11 @@ def _check_shots(shots, char_ids, loc_ids, cfg, max_locations=None):
             errs.append(f"{tag}: speaker '{s.speaker}' is not a character_id {sorted(char_ids)}")
         if s.speaker not in s.characters:
             errs.append(f"{tag}: speaker '{s.speaker}' must also be listed in characters")
+        own = native_names.get(s.speaker, "")
+        if own and len(own) > 1 and own in s.dialogue and not any(
+                w in s.dialogue for w in ("मैं " + own, "मेरा नाम", "I am", "I'm")):
+            errs.append(f"{tag}: speaker {s.speaker} says their own name '{own}' — the line probably belongs to "
+                        f"another character; fix speaker or dialogue")
         if s.focus and s.focus not in s.characters:
             errs.append(f"{tag}: focus '{s.focus}' must be listed in characters")
         bad = [c for c in s.characters if c not in char_ids]
@@ -216,7 +222,8 @@ def create_series(state, cfg, genre) -> str:
     log(f"Series: creating a new '{genre['id']}' series bible ({episodes} episodes)...")
     bible = generate(prompt, SeriesBible, cfg["llm"], check, temperature=0.95)
     bible.genre = genre["id"]
-    series_id = f"{slugify(bible.title, 30)}_{state['video_number']}"
+    slug = slugify(bible.title, 30)
+    series_id = f"{genre['id'] if slug == 'story' else slug}_{state['video_number']}"
     root = _series_path(series_id)
     _write(root / "bible.json", bible)
     _write(root / "memory.json", SeriesMemory())
@@ -252,7 +259,8 @@ def write_episode(state, cfg, genre) -> dict:
     loc_ids = {loc.location_id for loc in bible.locations}
     episode = generate(
         prompt, EpisodeScreenplay, cfg["llm"],
-        lambda e: _check_shots(e.shots, char_ids, loc_ids, cfg, max_locations=2),
+        lambda e: _check_shots(e.shots, char_ids, loc_ids, cfg, max_locations=2,
+                               native_names={c.character_id: c.name_native for c in bible.characters}),
         temperature=0.85,
     )
     locations = {loc.location_id: loc for loc in bible.locations}
@@ -310,7 +318,8 @@ def write_standalone(state, cfg, genre) -> dict:
 
     def check(s: StandaloneScreenplay):
         return _check_cast(s.characters, s.locations) + _check_shots(
-            s.shots, {c.character_id for c in s.characters}, {loc.location_id for loc in s.locations}, cfg)
+            s.shots, {c.character_id for c in s.characters}, {loc.location_id for loc in s.locations}, cfg,
+            native_names={c.character_id: c.name_native for c in s.characters})
 
     story = generate(prompt, StandaloneScreenplay, cfg["llm"], check, temperature=0.9)
     story_id = f"standalone_{state['video_number']}"

@@ -8,7 +8,9 @@ Episodes in this season: $episodes
 Premises already used (do NOT repeat or closely resemble): $used_topics
 
 RULES
-1. Create $min_chars to $max_chars named characters. character_id is UPPER_SNAKE of the first name (e.g. "ARJUN").
+1. Create $min_chars to $max_chars named characters. character_id is the first name in plain UPPER CASE letters
+   (e.g. "AYESHA", never split like "AYE_SHA"). "name_native" is that name in the dialogue script (e.g. "आयशा").
+   Characters are Indian with realistic Indian features (eyes: black or dark brown only; hair: black or dark brown, greying only for older characters).
    - "look": precise, FIXED face description in English: age, skin tone, face shape, eyes, hair style and colour,
      facial hair, one distinctive mark. No clothing words.
    - "outfit": ONE fixed outfit in English worn for the whole season.
