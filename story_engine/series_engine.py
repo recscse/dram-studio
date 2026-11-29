@@ -52,6 +52,7 @@ def _common_values(cfg, genre, used_topics):
         "words_max": words[1],
         "emotions": ", ".join(cfg["emotions"]),
         "shorts_tag": " and #shorts" if _is_vertical(cfg) else "",
+        "reaction_shots": cfg.get("reaction_shots_per_episode", 3),
     }
 
 
@@ -128,6 +129,8 @@ def _check_shots(shots, char_ids, loc_ids, cfg, max_locations=None):
             errs.append(f"{tag}: speaker '{s.speaker}' is not a character_id {sorted(char_ids)}")
         if s.speaker not in s.characters:
             errs.append(f"{tag}: speaker '{s.speaker}' must also be listed in characters")
+        if s.focus and s.focus not in s.characters:
+            errs.append(f"{tag}: focus '{s.focus}' must be listed in characters")
         bad = [c for c in s.characters if c not in char_ids]
         if bad:
             errs.append(f"{tag}: unknown characters {bad}")
@@ -156,14 +159,19 @@ def _render_shots(shots, registry: CharacterRegistry, locations: dict, genre, cf
     for i, s in enumerate(shots, 1):
         cast = [registry.get(c) for c in s.characters if registry.get(c)]
         speaker = registry.get(s.speaker)
+        focus = registry.get(s.focus) or speaker
         loc = locations[s.location_id]
+        cast.sort(key=lambda p: p.character_id != focus.character_id)  # focus character first
         who = "; ".join(p.to_prompt_fragment() for p in cast)
-        visual = f"{s.camera_angle}: {_clean(s.visual_prompt)}. Characters: {who}. Setting: {loc.description}. {cine}"
+        reaction = f"reaction shot on {focus.name}'s face while {speaker.name} speaks off-camera, "             if focus.character_id != speaker.character_id else ""
+        visual = (f"{s.camera_angle}: {reaction}{_clean(s.visual_prompt)}. Characters: {who}. "
+                  f"Setting: {loc.description}. {cine}")
         out.append({
             "shot_id": i,
             "speaker": s.speaker,
             "speaker_name": speaker.name,
             "characters": list(s.characters),
+            "focus": focus.character_id,
             "location_id": s.location_id,
             "emotion": s.emotion,
             "dialogue": s.dialogue.strip(),
@@ -174,8 +182,8 @@ def _render_shots(shots, registry: CharacterRegistry, locations: dict, genre, cf
             "motion_prompt": _clean(s.motion_prompt),
             "voice": speaker.voice_profile,
             "voice_pitch": speaker.voice_pitch,
-            "character_seed": speaker.seed,
-            "reference_images": list(speaker.reference_images),
+            "character_seed": focus.seed,
+            "reference_images": list(focus.reference_images),
         })
     return out
 

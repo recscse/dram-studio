@@ -30,4 +30,7 @@ RULES
 8. "motion_prompt": one explicit sentence of motion (camera + character). For closeup_dialogue keep the speaker facing the camera.
 9. Vary "camera_angle" (close-up, over-the-shoulder, medium two-shot, wide, low angle...).
 10. "recap_line": one $language line recapping the previous episode (empty for episode 1).
-11. "youtube_title" under 90 chars, include "Ep $episode"$shorts_tag. "youtube_description" 3-4 lines with hashtags.
+11. Micro-drama pacing: open on conflict (no slow setup). The final shot is a confrontation, slap-back reveal
+    or cliffhanger line. Include at least $reaction_shots reaction shots: "focus" is the LISTENER (also in
+    "characters") while "speaker" talks off-camera — show their shocked/hurt/smug face. Otherwise "focus" = "speaker".
+12. "youtube_title" under 90 chars, include "Ep $episode"$shorts_tag. "youtube_description" 3-4 lines with hashtags.

@@ -16,4 +16,12 @@ RULES
 2. Create 2 to $max_locations locations. location_id is UPPER_SNAKE. "description" is a concrete, filmable set in English.
 3. "episodes": EXACTLY $episodes beats, numbered 1..$episodes. Each escalates the main conflict.
    Every episode except the last ends on a strong "cliffhanger". The last episode resolves the main conflict.
-4. Original story only. No real celebrities, brands or existing films/shows.
+4. STRUCTURE (micro-drama binge format):
+   - Episode 1 opens cold on the protagonist's worst moment (betrayal / humiliation / near-death), then the twist
+     that gives them a second chance (rebirth, hidden identity, secret evidence, sudden power).
+   - By episode 2 the protagonist makes a bold public reversal (rejects, exposes or walks out on the antagonist).
+   - Middle episodes alternate: antagonist schemes -> protagonist outsmarts them ("slap-back") -> new threat.
+   - Final episodes: antagonist's lies collapse publicly with consequences; protagonist wins on merit.
+   - Small cast and everyday indoor sets (office, banquet hall, apartment, hospital, lab, restaurant...).
+   - "title": a clickbait conflict + choice, e.g. "He Had 3 Seconds to Save Her but Chose His Assistant".
+5. Original story only. No real celebrities, brands or existing films/shows.

@@ -316,7 +316,7 @@ def ensure_portraits(renderer, registry_path, shots, workdir):
             p.reference_images = [str(path)]
             reg.register(p)
     for s in shots:
-        prof = reg.get(s["speaker"])
+        prof = reg.get(s.get("focus") or s["speaker"])
         s["reference_images"] = list(prof.reference_images) if prof else []
     return reg
 

@@ -9,6 +9,7 @@
   "story_mode": "series",
   "auto_upload": true,
   "genre_rotation": [
+    "revenge_romance",
     "thriller",
     "family_drama",
     "horror_folklore",
@@ -32,10 +33,10 @@
     "tense"
   ],
   "characters_per_series": [
-    3,
-    5
+    4,
+    6
   ],
-  "max_locations": 4,
+  "max_locations": 6,
   "llm": {
     "chain": [
       [
@@ -80,6 +81,11 @@
     ]
   },
   "genres": {
+    "revenge_romance": {
+      "brief": "rebirth / second-chance revenge romance: betrayed heroine gets a second chance, publicly rejects the cheating partner and his scheming favourite, rises in her career and wins true love, while the villains' lies destroy them",
+      "visual_style": "glossy modern live-action drama, soft key light, shallow depth of field, elegant corporate and luxury interiors",
+      "image_model": "flux-realism"
+    },
     "thriller": {
       "brief": "gripping Indian psychological thriller with escalating secrets and twists",
       "visual_style": "raw 35mm live-action cinema, natural skin texture, moody night lighting",
@@ -124,5 +130,7 @@
       832
     ],
     "ip_adapter_scale": 0.6
-  }
+  },
+  "reaction_shots_per_episode": 3,
+  "compile_full_season": true
 }

@@ -43,6 +43,7 @@ class ShotSpec(BaseModel):
     shot_id: int
     speaker: str = Field(description="character_id of who speaks")
     characters: List[str] = Field(description="character_ids visible in the shot")
+    focus: str = Field(default="", description="character_id the camera is on; differs from speaker for reaction shots")
     location_id: str
     emotion: str
     dialogue: str
