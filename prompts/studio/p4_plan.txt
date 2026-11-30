@@ -1,0 +1,17 @@
+$master
+
+PHASE 4 - EPISODE PLANNING
+Series Bible:
+$bible
+Story Architecture:
+$arcs
+Continuity so far (completed episodes + latest handoff):
+$ledger
+Already planned (keep consistent, do not contradict):
+$existing
+
+Plan EXACTLY episodes $start to $end, numbered exactly. Each has a distinct dramatic purpose, advances one or more
+arcs (arc_id from the architecture) and connects to the next. Balance romance / family / suspense / emotion /
+revelation as the story needs. Episode 1 opens cold on a shocking moment, never on an introduction.
+$feedback
+Respond in JSON.

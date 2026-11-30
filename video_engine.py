@@ -321,6 +321,41 @@ def ensure_portraits(renderer, registry_path, shots, workdir):
     return reg
 
 
+def _apply_lipsync(shots, workdir, cfg):
+    """LatentSync on dialogue close-ups where the speaker is on camera. Failures keep the original clip."""
+    lcfg = cfg.get("lipsync", {})
+    if not lcfg.get("enabled"):
+        return
+    targets = [s for s in shots if s.get("shot_type") == "closeup_dialogue"
+               and (s.get("focus") or s["speaker"]) == s["speaker"] and s.get("voice_wav")]
+    todo = [s for s in targets if not (workdir / f"lip_{s['shot_id']:02d}.mp4").exists()]
+    w, h, _, _ = get_dimensions()
+    if todo:
+        import modal
+        items = []
+        for s in todo:
+            small = workdir / f"lipin_{s['shot_id']:02d}.mp4"
+            ffmpeg(["-i", workdir / f"clip_{s['shot_id']:02d}.mp4", "-vf", "scale=540:-2,fps=25",
+                    "-an", "-c:v", "libx264", "-crf", 18, small])
+            items.append({"video_mp4": small.read_bytes(), "audio_wav": Path(s["voice_wav"]).read_bytes(),
+                          "seed": s["shot_id"]})
+        log(f"Modal GPU: LatentSync lip-sync on shots {[s['shot_id'] for s in todo]}")
+        try:
+            res = modal.Cls.from_name(lcfg.get("app", "drama-studio-av"), "LipSync")().sync.remote(items)
+        except Exception as e:  # noqa: BLE001
+            log(f"Lip-sync unavailable ({type(e).__name__}: {str(e)[:150]}); keeping un-synced clips")
+            return
+        for s, data in zip(todo, res):
+            if data:
+                (workdir / f"lip_{s['shot_id']:02d}.mp4").write_bytes(data)
+            else:
+                log(f"  ! lip-sync failed for shot {s['shot_id']:02d} (no face?); keeping original")
+    for s in targets:
+        lip = workdir / f"lip_{s['shot_id']:02d}.mp4"
+        if lip.exists():
+            _upscale_clip(lip, workdir / f"clip_{s['shot_id']:02d}.mp4", s["duration"] + XF, w, h)
+
+
 def assemble_from_modal(shots, workdir, outro_len, ep=1, registry_path=None):
     """Identity-locked keyframes for every shot; Wan 2.2 motion for key shots; FFmpeg motion for the rest."""
     import modal
@@ -358,8 +393,13 @@ def assemble_from_modal(shots, workdir, outro_len, ep=1, registry_path=None):
     todo = [s for s in shots if s["shot_id"] in animated and not (workdir / f"modal_raw_{s['shot_id']:02d}.mp4").exists()]
     if todo:
         log(f"Modal GPU: animating shots {[s['shot_id'] for s in todo]} with Wan 2.2")
+        def _motion_text(s):
+            keep = ("The person keeps facing the camera, face fully visible and in frame, natural blinking, "
+                    "subtle expressive head movement. " if s.get("shot_type") == "closeup_dialogue" else "")
+            return f"{keep}{s['motion_prompt']}. {s['visual_prompt'][:300]}"
+
         items = [{"image_jpg": Path(s["frame"]).read_bytes(),
-                  "prompt": f"{s['motion_prompt']}. {s['visual_prompt'][:300]}",
+                  "prompt": _motion_text(s),
                   "seed": int(s.get("character_seed", 0)) + ep * 100 + s["shot_id"],
                   "seconds": min(5.0, float(s.get("duration", 5.0)) + XF)} for s in todo]
         for s, data in zip(todo, renderer.animate.remote(items, vw, vh)):
@@ -378,6 +418,7 @@ def assemble_from_modal(shots, workdir, outro_len, ep=1, registry_path=None):
             _motion_clip_from_image(s["frame"], out_c, length, s, w, h)
         clips.append(out_c)
     log(f"Video: {len(animated)} GPU-animated shots, {len(shots) - len(animated)} FFmpeg-motion shots")
+    _apply_lipsync(shots, workdir, cfg)
     make_outro(shots, workdir, outro_len)
     clips.append(workdir / "clip_outro.mp4")
     return _concat_xfade(clips, shots, workdir)

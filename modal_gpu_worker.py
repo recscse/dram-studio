@@ -19,7 +19,8 @@ GPU = os.environ.get("MODAL_GPU", "L40S")
 IMAGE_MODEL = "SG161222/RealVisXL_V5.0"
 VIDEO_MODEL = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 NEGATIVE = ("blurry, distorted face, deformed, extra fingers, extra limbs, watermark, text, signs, "
-            "logo, airbrushed, plastic skin, cartoon, lowres, static image")
+            "logo, airbrushed, plastic skin, cartoon, lowres, static image, turning away from camera, looking down, "
+            "face hidden, back of head, head leaving frame, morphing face")
 
 app = modal.App(APP_NAME)
 hf_cache = modal.Volume.from_name("hf-model-cache", create_if_missing=True)

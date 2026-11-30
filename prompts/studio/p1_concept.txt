@@ -1,0 +1,12 @@
+$master
+
+PHASE 1 - SERIES CONCEPT AND VIRAL TITLE SUGGESTIONS
+Creator's idea: $idea
+Premises already used by this creator (do not repeat): $used
+
+Generate EXACTLY 10 title suggestions. Each title: memorable, emotional, easy to pronounce, curiosity-driven,
+right for Indian Shorts/Reels audiences, relevant to the idea. For each: title_hi, title_en, genre, one-line hook,
+main conflict, audience appeal. Also give premise, central emotional theme, unique selling point, primary
+audience and suggested visual tone. Do NOT write the series story yet.
+$feedback
+Respond in JSON.

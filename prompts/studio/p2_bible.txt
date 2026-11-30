@@ -1,0 +1,21 @@
+$master
+
+PHASE 2 - SERIES BIBLE AND PERMANENT CHARACTER UNIVERSE
+Approved title: $title
+Concept pack: $concept
+Creator's idea: $idea
+Episode format: $format
+
+Create the permanent Series Bible:
+A. identity (all fields).
+B. 3 to 6 recurring locations with exact layout, wall colours, furniture, doors/windows, lighting, props.
+   location_id is UPPER_SNAKE.
+C. $min_chars to $max_chars characters. MUST include a hero, a heroine and an antagonist. character_id is the
+   first name in plain UPPER CASE (e.g. ARJUN). "look" is a precise FIXED face description (Indian, age-appropriate,
+   eyes black or dark brown, hair black or dark brown unless greying with age, one distinctive mark). Every
+   character must look clearly different. Each has at least one outfit with outfit_id <CHARACTER_ID>_OUTFIT_01.
+D. relationships between every important pair, with current status and reason.
+E. 2 to 5 secrets (secret_id SECRET_01 ...), who knows / unaware / suspects, planned reveal, consequences.
+F. status for EVERY character (current_outfit = their OUTFIT_01 id).
+$feedback
+Respond in JSON.

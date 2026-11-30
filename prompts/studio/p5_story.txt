@@ -1,0 +1,26 @@
+$master
+
+PHASE 5 - COMPLETE EPISODE STORY AND DIALOGUE (Episode $episode)
+Series Bible:
+$bible
+Active arcs:
+$arcs
+Episode plan for this episode:
+$plan
+Completed episode summaries:
+$history
+NEXT-EPISODE HANDOFF from the previous episode (continue it; address the previous cliffhanger):
+$handoff
+
+Write the full episode, about $duration seconds, which will be cut into $scenes scenes of $sec_min-$sec_max seconds.
+- opening_hook: the first 1-3 seconds must create curiosity (shocking line, arrival, discovery, confrontation).
+- story_hi: the complete story in Hindi Devanagari, scene by scene; every scene has a purpose.
+- one powerful major_dramatic_moment; ending is a strong cliffhanger linked to the next episode.
+- dialogues: natural Devanagari Hindi lines in order, speaker = character_id. Keep it tight: at most about
+  $max_words words of dialogue in the whole episode, 1-2 short sentences per line.
+- Use only character_ids and location_ids from the bible, and 1-3 locations.
+- costume_changes only if the story truly needs one (new outfit_id <ID>_OUTFIT_0N + reason).
+- youtube_title (hook, under 90 chars), youtube_description (Hindi, 2-3 lines + hashtags),
+  pinned_comment_question (a Hindi question that drives comments).
+$feedback
+Respond in JSON.
