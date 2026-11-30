@@ -166,6 +166,7 @@
       6
     ],
     "resolution": "720p",
-    "veo_model": "veo-3.1-fast-generate-preview"
+    "veo_model": "veo-3.1-fast-generate-preview",
+    "image_model": "gemini-2.5-flash-image"
   }
 }

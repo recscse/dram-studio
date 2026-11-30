@@ -1,0 +1,19 @@
+$master
+
+PHASE 7 - SCENE BREAKDOWN (Episode $episode)
+Approved story:
+$story
+Characters (look / current outfit):
+$cast
+Locations:
+$locations
+
+Break the approved story into EXACTLY $scenes scenes numbered 1..$scenes, each $sec_min-$sec_max seconds
+(total at most $duration seconds). Keep the story, order and dialogue exactly; split approved lines across scenes.
+Per scene: visible characters (max 3, character_ids), location_id, time_of_day, purpose, action (achievable in the
+duration), positions, dialogue (speaker, to, line_hi = approved Devanagari, line_roman = the same line in Roman
+Hindi using Latin letters only), camera_shot (framing + angle), camera_movement, emotion (faces + body language),
+lighting, mood, continuity (costume / props / time). A scene may have no dialogue (reaction or silent beat).
+A scene of N seconds holds at most about 2.2*N spoken words. No narration, no subtitles, no extra characters.
+$feedback
+Respond in JSON.

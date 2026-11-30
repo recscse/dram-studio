@@ -1,0 +1,21 @@
+$master
+
+PHASE 9 - CONTINUITY UPDATE (after Episode $episode)
+Current bible state (status, relationships, secrets):
+$state
+Arcs:
+$arcs
+Previous handoff:
+$handoff
+Approved episode story:
+$story
+Scene breakdown:
+$scenes
+
+Update the continuity ledger. Record ONLY what actually happened in this episode.
+record: summary, events, revelations, cliffhanger, characters, new characters / locations, costume changes, props.
+status: updated status of EVERY character (same character_ids; current_outfit = outfit worn at episode end).
+relationships: the full updated list. secrets: the full updated list (revealed = true only if revealed on screen).
+arcs: the full updated arc list with statuses. cliffhanger: the previous one, whether and how it was resolved,
+the new one, what the audience expects. handoff: everything the next episode needs to open naturally.
+Respond in JSON.

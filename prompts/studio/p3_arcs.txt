@@ -1,0 +1,14 @@
+$master
+
+PHASE 3 - LONG-RUNNING STORY ARCHITECTURE
+Series Bible:
+$bible
+
+Design a flexible long-running arc system (no fixed episode limit; do not write every episode):
+main arc (central conflict, protagonist and antagonist long-term goals, emotional journey, family conflicts,
+relationship developments, consequences, possible revelations, potential final resolution), 4 to 7 flexible arcs
+(ARC_1 ... with estimated episode ranges; ARC_1 status "active", the rest "planned"), then approved_canon,
+planned_events, future_ideas and unresolved_questions kept clearly separate.
+Protection rules: do not repeat the same conflict, do not resolve big conflicts fast, no meaningless twists.
+$feedback
+Respond in JSON.

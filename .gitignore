@@ -21,3 +21,9 @@ venv/
 Thumbs.db
 
 token.json
+
+# micro-drama studio
+chrome_flow_profile/
+dramas/**/_work/
+dramas/**/clips/
+dramas/**/final.mp4
